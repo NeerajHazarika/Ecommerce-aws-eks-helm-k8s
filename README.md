@@ -1,24 +1,15 @@
-# e-commerce app deployed on AWS EKS
+# E-commerce app AWS EKS
 
 **Online Boutique** is a cloud-first microservices demo application.  The application is a
 web-based e-commerce app where users can browse items, add them to the cart, and purchase them.
 
-This application demonstrates how developers can modernize enterprise applications using AWS cloud products, including: [Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/), [AWS App Mesh](https://aws.amazon.com/app-mesh/), [gRPC](https://grpc.io/), [AWS CloudWatch](https://aws.amazon.com/cloudwatch/), [Amazon RDS](https://aws.amazon.com/rds/), [Amazon ElastiCache](https://aws.amazon.com/elasticache/), and [Amazon Bedrock](https://aws.amazon.com/bedrock/). This application works on any Kubernetes cluster.
+This application demonstrates how developers can deploy and run microservices on AWS, specifically using [Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/) for container orchestration, with monitoring capabilities using [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/), and optional integrations for [AWS CloudWatch](https://aws.amazon.com/cloudwatch/) for logging, [Amazon ElastiCache](https://aws.amazon.com/elasticache/) for caching, and [AWS X-Ray](https://aws.amazon.com/xray/) for distributed tracing. This application works on any Kubernetes cluster.
 
 If you're using this demo, please **★Star** this repository to show your interest!
 
 <!-- <p align="center">
 <img src="/src/frontend/static/icons/Hipster_HeroLogoMaroon.svg" width="300" alt="Online Boutique" />
 </p> -->
-
-## Architecture
-
-**Online Boutique** is a cloud-first microservices demo application.  The application is a
-web-based e-commerce app where users can browse items, add them to the cart, and purchase them.
-
-Google uses this application to demonstrate how developers can modernize enterprise applications using Google Cloud products, including: [Google Kubernetes Engine (GKE)](https://cloud.google.com/kubernetes-engine), [Cloud Service Mesh (CSM)](https://cloud.google.com/service-mesh), [gRPC](https://grpc.io/), [Cloud Operations](https://cloud.google.com/products/operations), [Spanner](https://cloud.google.com/spanner), [Memorystore](https://cloud.google.com/memorystore), [AlloyDB](https://cloud.google.com/alloydb), and [Gemini](https://ai.google.dev/). This application works on any Kubernetes cluster.
-
-If you’re using this demo, please **★Star** this repository to show your interest!
 
 **Note to Googlers:** Please fill out the form at [go/microservices-demo](http://go/microservices-demo).
 
@@ -148,6 +139,7 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 ## Additional deployment options
 
 - **Terraform (AWS)**: [See these instructions](/docs/aws-deployment-guide.md) to learn how to deploy Online Boutique on Amazon EKS using Terraform.
+- **Monitoring with Prometheus & Grafana**: [See the monitoring guide](/docs/monitoring-guide.md) to set up comprehensive monitoring and observability.
 - **Helm Charts**: Use the included Helm charts in the `/helm-chart` directory for easier deployment and configuration management.
 - **AWS Cloud Operations**: [See these instructions](/kustomize/components/aws-cloud-operations/README.md) to integrate with AWS X-Ray and CloudWatch.
 - **Amazon ElastiCache**: [See these instructions](/kustomize/components/elasticache/README.md) to use ElastiCache instead of in-cluster Redis.
@@ -159,7 +151,8 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 
 ## Documentation
 
-- [Development](/docs/development-guide.md) to learn how to run and develop this app locally.
+- [Monitoring Guide](/docs/monitoring-guide.md) to set up Prometheus and Grafana monitoring stack.
+- [Development Guide](/docs/development-guide.md) to learn how to run and develop this app locally.
 - [AWS Deployment Guide](/docs/aws-deployment-guide.md) for detailed AWS deployment instructions.
 - [Manual Helm Deployment](/docs/manual-helm-deployment-guide.md) for Helm-based deployments.
 - [Troubleshooting Guide](/docs/troubleshooting-guide.md) for common issues and solutions.
