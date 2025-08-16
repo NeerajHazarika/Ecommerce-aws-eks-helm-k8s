@@ -3,7 +3,7 @@
 **Online Boutique** is a cloud-first microservices demo application.  The application is a
 web-based e-commerce app where users can browse items, add them to the cart, and purchase them.
 
-This application demonstrates how developers can deploy and run microservices on AWS, specifically using [Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/) for container orchestration, with monitoring capabilities using [Prometheus](https://prometheus.io/) and [Grafana](https://grafana.com/), and optional integrations for [AWS CloudWatch](https://aws.amazon.com/cloudwatch/) for logging, [Amazon ElastiCache](https://aws.amazon.com/elasticache/) for caching, and [AWS X-Ray](https://aws.amazon.com/xray/) for distributed tracing. This application works on any Kubernetes cluster.
+This application demonstrates how developers can deploy and run microservices on AWS, specifically using [Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/) for container orchestration. The setup includes comprehensive monitoring with [Prometheus](https://prometheus.io/) for metrics collection and [Grafana](https://grafana.com/) for visualization and dashboards. Optional integrations include [AWS CloudWatch](https://aws.amazon.com/cloudwatch/) for logging, [Amazon ElastiCache](https://aws.amazon.com/elasticache/) for caching, and [AWS X-Ray](https://aws.amazon.com/xray/) for distributed tracing. This application works on any Kubernetes cluster.
 
 If you're using this demo, please **★Star** this repository to show your interest!
 
@@ -42,6 +42,63 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 | Home Page                                                                                                         | Checkout Screen                                                                                                    |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [![Screenshot of store homepage](/docs/img/online-boutique-frontend-1.png)](/docs/img/online-boutique-frontend-1.png) | [![Screenshot of checkout screen](/docs/img/online-boutique-frontend-2.png)](/docs/img/online-boutique-frontend-2.png) |
+
+## Monitoring with Prometheus and Grafana
+
+This project includes comprehensive monitoring capabilities using the industry-standard Prometheus and Grafana stack:
+
+### 🔍 **Prometheus** - Metrics Collection & Storage
+- **Purpose**: Collects and stores time-series metrics from all Online Boutique microservices
+- **Features**: Service discovery, alerting rules, and long-term metric storage
+- **Metrics Collected**: HTTP request rates, response times, error rates, resource usage, and custom business metrics
+
+### 📊 **Grafana** - Visualization & Dashboards
+- **Purpose**: Provides rich visualizations and dashboards for monitoring data
+- **Features**: Pre-built Kubernetes dashboards, custom Online Boutique dashboards, and alerting
+- **Dashboards**: Service performance, infrastructure health, and business KPIs
+
+### Quick Monitoring Setup
+
+Deploy the complete monitoring stack with official Helm charts:
+
+```bash
+# Add Helm repositories
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+# Create monitoring namespace
+kubectl create namespace monitoring
+
+# Deploy Prometheus + Grafana stack
+helm install prometheus prometheus-community/kube-prometheus-stack \
+  --namespace monitoring \
+  --set prometheus.prometheusSpec.retention=15d \
+  --set grafana.adminPassword=admin123 \
+  --set grafana.service.type=LoadBalancer
+```
+
+### Access Monitoring UIs
+
+```bash
+# Access Prometheus (metrics and targets)
+kubectl port-forward -n monitoring svc/prometheus-kube-prometheus-prometheus 9090:9090
+# Visit: http://localhost:9090
+
+# Access Grafana (dashboards and visualization)
+kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
+# Visit: http://localhost:3000 (admin/admin123)
+```
+
+### Key Monitoring Features
+
+- **🚀 Real-time Metrics**: Monitor request rates, latency, and errors across all services
+- **📈 Custom Dashboards**: Pre-configured dashboards for microservices and Kubernetes infrastructure
+- **🚨 Alerting**: Automated alerts for high error rates, slow response times, and resource issues
+- **📱 Multi-service Visibility**: Track dependencies and performance across the entire application stack
+- **💾 Persistent Storage**: Long-term metric retention for trend analysis and capacity planning
+
+For detailed setup instructions, troubleshooting, and advanced configuration, see the [Monitoring Guide](/docs/monitoring-guide.md).
 
 ## Quickstart (EKS)
 
@@ -138,22 +195,22 @@ Find **Protocol Buffers Descriptions** at the [`./protos` directory](/protos).
 
 ## Additional deployment options
 
-- **Terraform (AWS)**: [See these instructions](/docs/aws-deployment-guide.md) to learn how to deploy Online Boutique on Amazon EKS using Terraform.
-- **Monitoring with Prometheus & Grafana**: [See the monitoring guide](/docs/monitoring-guide.md) to set up comprehensive monitoring and observability.
-- **Helm Charts**: Use the included Helm charts in the `/helm-chart` directory for easier deployment and configuration management.
-- **AWS Cloud Operations**: [See these instructions](/kustomize/components/aws-cloud-operations/README.md) to integrate with AWS X-Ray and CloudWatch.
-- **Amazon ElastiCache**: [See these instructions](/kustomize/components/elasticache/README.md) to use ElastiCache instead of in-cluster Redis.
-- **Istio / Service Mesh**: [See these instructions](/kustomize/components/service-mesh-istio/README.md) to deploy Online Boutique alongside an Istio-backed service mesh.
-- **Non-EKS clusters (Minikube, Kind, etc)**: See the [Development guide](/docs/development-guide.md) to learn how you can deploy Online Boutique on non-EKS clusters.
-- **AI assistant using Amazon Bedrock**: [See these instructions](/kustomize/components/shopping-assistant/README.md) to deploy an AI assistant that suggests products to purchase based on an image.
-- **Terraform (Google Cloud)**: [See these instructions](/terraform) to learn how to deploy Online Boutique on GKE using [Terraform](https://www.terraform.io/intro).
-- **And more**: The [`/kustomize` directory](/kustomize) contains instructions for customizing the deployment of Online Boutique with other variations.
+- **🔍 Monitoring with Prometheus & Grafana**: [Complete monitoring setup guide](/docs/monitoring-guide.md) with metrics collection, visualization, and alerting for production environments.
+- **🚀 Terraform (AWS)**: [See these instructions](/docs/aws-deployment-guide.md) to learn how to deploy Online Boutique on Amazon EKS using Terraform.
+- **⚙️ Helm Charts**: Use the included Helm charts in the `/helm-chart` directory for easier deployment and configuration management.
+- **☁️ AWS Cloud Operations**: [See these instructions](/kustomize/components/aws-cloud-operations/README.md) to integrate with AWS X-Ray and CloudWatch.
+- **💾 Amazon ElastiCache**: [See these instructions](/kustomize/components/elasticache/README.md) to use ElastiCache instead of in-cluster Redis.
+- **🕸️ Istio / Service Mesh**: [See these instructions](/kustomize/components/service-mesh-istio/README.md) to deploy Online Boutique alongside an Istio-backed service mesh.
+- **🔧 Non-EKS clusters (Minikube, Kind, etc)**: See the [Development guide](/docs/development-guide.md) to learn how you can deploy Online Boutique on non-EKS clusters.
+- **🤖 AI assistant using Amazon Bedrock**: [See these instructions](/kustomize/components/shopping-assistant/README.md) to deploy an AI assistant that suggests products to purchase based on an image.
+- **🌐 Terraform (Google Cloud)**: [See these instructions](/terraform) to learn how to deploy Online Boutique on GKE using [Terraform](https://www.terraform.io/intro).
+- **📦 And more**: The [`/kustomize` directory](/kustomize) contains instructions for customizing the deployment of Online Boutique with other variations.
 
 ## Documentation
 
-- [Monitoring Guide](/docs/monitoring-guide.md) to set up Prometheus and Grafana monitoring stack.
-- [Development Guide](/docs/development-guide.md) to learn how to run and develop this app locally.
-- [AWS Deployment Guide](/docs/aws-deployment-guide.md) for detailed AWS deployment instructions.
-- [Manual Helm Deployment](/docs/manual-helm-deployment-guide.md) for Helm-based deployments.
-- [Troubleshooting Guide](/docs/troubleshooting-guide.md) for common issues and solutions.
+- **📊 [Monitoring Guide](/docs/monitoring-guide.md)** - Complete setup guide for Prometheus and Grafana monitoring stack with dashboards, alerting, and troubleshooting.
+- **🔧 [Development Guide](/docs/development-guide.md)** - Learn how to run and develop this app locally with skaffold and Docker.
+- **☁️ [AWS Deployment Guide](/docs/aws-deployment-guide.md)** - Detailed AWS-specific deployment instructions and best practices.
+- **⚙️ [Manual Helm Deployment](/docs/manual-helm-deployment-guide.md)** - Step-by-step Helm-based deployment procedures.
+- **🛠️ [Troubleshooting Guide](/docs/troubleshooting-guide.md)** - Common issues, solutions, and debugging techniques.
 
