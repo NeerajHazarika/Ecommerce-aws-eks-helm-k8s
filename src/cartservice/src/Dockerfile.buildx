@@ -1,0 +1,39 @@
+# Simplified Dockerfile for cartservice that works with buildx
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /app
+
+# Copy project file and restore dependencies
+COPY cartservice.csproj .
+RUN dotnet restore cartservice.csproj
+
+# Copy source code and build without self-contained trimming to avoid protoc issues
+COPY . .
+RUN dotnet publish cartservice.csproj \
+    -c Release \
+    -o /app/out \
+    --no-restore
+
+# Runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:9.0-alpine
+WORKDIR /app
+
+# Copy built application
+COPY --from=build /app/out .
+
+# Set environment variables
+ENV ASPNETCORE_URLS=http://+:7070
+ENV DOTNET_EnableDiagnostics=0
+
+# Expose port
+EXPOSE 7070
+
+# Create non-root user
+RUN addgroup -g 1000 -S appgroup && \
+    adduser -u 1000 -S appuser -G appgroup
+
+# Change ownership and switch to non-root user
+RUN chown -R appuser:appgroup /app
+USER appuser
+
+# Run the application
+ENTRYPOINT ["dotnet", "cartservice.dll"]

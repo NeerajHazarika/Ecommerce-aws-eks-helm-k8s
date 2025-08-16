@@ -1,0 +1,175 @@
+# Optimized values for AWS Free Tier / Low-Cost Deployment
+# This configuration reduces resource requirements to run on smaller instances
+
+# Container images - using your custom Docker Hub images + public cartservice
+images:
+  repository: neerajhazarika/microservices-demo
+
+# Disable load generator to save resources
+loadGenerator:
+  create: false
+
+# Special override for cartservice (ARM64 build issue)
+cartService:
+  create: true
+  name: cartservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 200m
+      memory: 64Mi    # Reduced from 180Mi
+    limits:
+      cpu: 150m       # Reduced from 300m
+      memory: 128Mi   # Reduced from 300Mi
+
+# Reduced resource allocations for all services
+adService:
+  create: true
+  name: adservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 200m
+      memory: 64Mi    # Reduced from 180Mi
+    limits:
+      cpu: 150m       # Reduced from 300m
+      memory: 128Mi   # Reduced from 300Mi
+      memory: 64Mi    # Reduced from 128Mi
+    limits:
+      cpu: 150m       # Reduced from 300m
+      memory: 128Mi   # Reduced from 256Mi
+
+checkoutService:
+  create: true
+  name: checkoutservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 32Mi    # Reduced from 64Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 64Mi    # Reduced from 128Mi
+
+currencyService:
+  create: true
+  name: currencyservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 64Mi    # Reduced from 128Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 128Mi   # Reduced from 256Mi
+
+emailService:
+  create: true
+  name: emailservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 32Mi    # Reduced from 64Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 64Mi    # Reduced from 128Mi
+
+frontend:
+  create: true
+  name: frontend
+  externalService: true
+  cymbalBranding: false
+  platform: aws
+  singleSharedSession: false
+  virtualService:
+    create: false
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 32Mi    # Reduced from 64Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 64Mi    # Reduced from 128Mi
+
+paymentService:
+  create: true
+  name: paymentservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 64Mi    # Reduced from 128Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 128Mi   # Reduced from 256Mi
+
+productCatalogService:
+  create: true
+  name: productcatalogservice
+  extraLatency: ""
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 32Mi    # Reduced from 64Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 64Mi    # Reduced from 128Mi
+
+recommendationService:
+  create: true
+  name: recommendationservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 64Mi    # Reduced from 220Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 128Mi   # Reduced from 450Mi
+
+shippingService:
+  create: true
+  name: shippingservice
+  resources:
+    requests:
+      cpu: 50m        # Reduced from 100m
+      memory: 32Mi    # Reduced from 64Mi
+    limits:
+      cpu: 100m       # Reduced from 200m
+      memory: 64Mi    # Reduced from 128Mi
+
+# Use in-cluster Redis (free) instead of ElastiCache
+cartDatabase:
+  type: redis
+  connectionString: "redis-cart:6379"
+  inClusterRedis:
+    create: true
+    name: redis-cart
+    publicRepository: true
+  elasticacheConnection:
+    enable: false
+
+# Disable expensive monitoring components initially
+awsCloudOperations:
+  xray: false
+  cloudwatch: false
+  metrics: false
+
+googleCloudOperations:
+  profiler: false
+  tracing: false
+  metrics: false
+
+# Basic security settings
+seccompProfile:
+  enable: false
+
+securityContext:
+  enable: true
+
+# Disable advanced networking features to save resources
+networkPolicies:
+  create: false
+
+sidecars:
+  create: false
+
+authorizationPolicies:
+  create: false
+
+opentelemetryCollector:
+  create: false
